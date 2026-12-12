@@ -10,6 +10,7 @@
 <style>
 :root{color-scheme:dark;--bg:#24101c;--strip:#fbf3dc;--ink:#23141c;--red:#c4213a;--gold:#ffb224}
 *{box-sizing:border-box}
+html{background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--strip);font:20px Barlow,sans-serif;padding:24px}
 main{max-width:860px;margin:auto}
 h1{font:40px Bungee,sans-serif;color:var(--gold);margin:0 0 20px;user-select:none;-webkit-user-select:none}
@@ -185,6 +186,9 @@ $('title').oncontextmenu=e=>e.preventDefault();
 $('login').onclick=()=>{save();get('cid')?login():alert('Bitte erst die Client-ID eintragen.')};
 $('close').onclick=()=>{save();showSetup(false)};
 $('newlist').onclick=()=>{localStorage.removeItem('jb_list');localStorage.removeItem('jb_pending');showSetup(true)};
+
+/* Vollbild: startet beim ersten Antippen und nach jedem Verlassen erneut */
+addEventListener('click',()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.({navigationUI:'hide'}).catch(()=>{})});
 
 (async()=>{
   const code=new URLSearchParams(location.search).get('code');
